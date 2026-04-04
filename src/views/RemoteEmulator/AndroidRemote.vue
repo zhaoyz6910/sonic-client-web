@@ -1961,7 +1961,7 @@ const checkAlive = () => {
               <video
                 v-show="screenMode == 'Scrcpy'"
                 id="scrcpy-video"
-                style="display: inline-block; min-height: 100%"
+                style="min-height: 100%"
                 :style="canvasRectInfo"
                 autoplay
                 muted
@@ -1973,7 +1973,6 @@ const checkAlive = () => {
               <canvas
                 v-show="screenMode != 'Scrcpy'"
                 id="canvas"
-                style="display: inline-block"
                 :style="canvasRectInfo"
                 @mouseup="mouseup"
                 @mousemove="mousemove"
