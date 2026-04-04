@@ -33,7 +33,7 @@ const store = useStore();
 const { t: $t } = useI18n();
 
 const { toClipboard } = useClipboard();
-const img = import.meta.globEager('./../assets/img/*');
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const router = useRouter();
 const currentTab = ref('device');
 const timer = ref(null);
@@ -396,12 +396,18 @@ const getImg = (name) => {
   if (name === 'LENOVO') {
     name = 'Lenovo';
   }
-  try {
-    result = img[`./../assets/img/${name}.jpg`].default;
-  } catch {
-    result = img['./../assets/img/unName.jpg'].default;
+  const imgModule = img[`../assets/img/${name}.jpg`];
+  if (imgModule) {
+    result = imgModule.default;
+  } else {
+    const unNameImg = img['../assets/img/unName.jpg'];
+    result = unNameImg ? unNameImg.default : '';
   }
   return result;
+};
+const getTemImg = () => {
+  const temImg = img['../assets/img/tem.png'];
+  return temImg ? temImg.default : '';
 };
 const getFilterOption = () => {
   axios
@@ -556,7 +562,7 @@ onUnmounted(() => {
                   }"
                 >
                   <ColorImg
-                    :src="img['./../assets/img/tem.png'].default"
+                    :src="getTemImg()"
                     :width="20"
                     :height="20"
                     :color="

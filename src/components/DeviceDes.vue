@@ -9,7 +9,7 @@ import axios from '../http/axios';
 
 const router = useRouter();
 const { t: $t } = useI18n();
-const img = import.meta.globEager('./../assets/img/*');
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const props = defineProps({
   device: Object,
   agentList: Array,
@@ -102,7 +102,8 @@ const reboot = (id) => {
 const getPhoneImg = (name, url) => {
   let result;
   if (url === null || !url || (url && url.length === 0)) {
-    result = img['./../assets/img/default.png'].default;
+    const defaultImg = img['../assets/img/default.png'];
+    result = defaultImg ? defaultImg.default : '';
   } else {
     result = url;
   }
@@ -116,12 +117,41 @@ const getImg = (name) => {
   if (name === 'LENOVO') {
     name = 'Lenovo';
   }
-  try {
-    result = img[`./../assets/img/${name}.jpg`].default;
-  } catch {
-    result = img['./../assets/img/unName.jpg'].default;
+  const imgModule = img[`../assets/img/${name}.jpg`];
+  if (imgModule) {
+    result = imgModule.default;
+  } else {
+    const unNameImg = img['../assets/img/unName.jpg'];
+    result = unNameImg ? unNameImg.default : '';
   }
   return result;
+};
+const getUnNameImg = () => {
+  const unNameImg = img['../assets/img/unName.jpg'];
+  return unNameImg ? unNameImg.default : '';
+};
+const getPowerImg = (level) => {
+  if (level <= 25) {
+    const powerLow = img['../assets/img/powerLow.png'];
+    return powerLow ? powerLow.default : '';
+  } else if (level <= 50) {
+    const powerMid = img['../assets/img/powerMid.png'];
+    return powerMid ? powerMid.default : '';
+  } else if (level <= 75) {
+    const powerHigh = img['../assets/img/powerHigh.png'];
+    return powerHigh ? powerHigh.default : '';
+  } else {
+    const powerFull = img['../assets/img/powerFull.png'];
+    return powerFull ? powerFull.default : '';
+  }
+};
+const getTemImg = () => {
+  const temImg = img['../assets/img/tem.png'];
+  return temImg ? temImg.default : '';
+};
+const getVoltageImg = () => {
+  const voltageImg = img['../assets/img/voltage.png'];
+  return voltageImg ? voltageImg.default : '';
 };
 const findAgentById = (id) => {
   let result = $t('form.unknown');
@@ -207,7 +237,7 @@ const findAgentById = (id) => {
             <img
               v-else-if="
                 getImg(device.manufacturer) ==
-                img['./../assets/img/unName.jpg'].default
+                getUnNameImg()
               "
               style="width: 30px"
               :src="getImg(device.manufacturer)"
@@ -265,15 +295,7 @@ const findAgentById = (id) => {
                     device.status === 'TESTING')
                 "
                 style="margin-right: 5px"
-                :src="
-                  device['level'] <= 25
-                    ? img['./../assets/img/powerLow.png'].default
-                    : device['level'] <= 50
-                    ? img['./../assets/img/powerMid.png'].default
-                    : device['level'] <= 75
-                    ? img['./../assets/img/powerHigh.png'].default
-                    : img['./../assets/img/powerFull.png'].default
-                "
+                :src="getPowerImg(device['level'])"
                 :width="20"
                 :height="20"
                 :color="
@@ -322,7 +344,7 @@ const findAgentById = (id) => {
                     device.status === 'TESTING')
                 "
                 style="margin-left: -4px; margin-right: 3px"
-                :src="img['./../assets/img/tem.png'].default"
+                :src="getTemImg()"
                 :width="20"
                 :height="20"
                 :color="
@@ -437,7 +459,7 @@ const findAgentById = (id) => {
                     device.status === 'TESTING')
                 "
                 style="margin-right: 5px"
-                :src="img['./../assets/img/voltage.png'].default"
+                :src="getVoltageImg()"
                 :width="15"
                 :height="20"
                 :color="device['voltage'] === 0 ? '#606266' : '#67C23A'"

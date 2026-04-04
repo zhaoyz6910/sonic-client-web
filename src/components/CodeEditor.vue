@@ -111,6 +111,12 @@ const config = reactive({
   phrases: 'en-us',
 });
 
+// 使用计算属性处理 v-model 双向绑定
+const codeModel = computed({
+  get: () => props.code,
+  set: (val) => emit('update:code', val),
+});
+
 const extensions = computed(() => {
   const result = [];
   result.push(languages[config.language]);
@@ -307,7 +313,7 @@ onMounted(() => {
   </div>
   <Codemirror
     ref="cm"
-    v-model="code"
+    v-model="codeModel"
     class="codemirror"
     :autofocus="config.autofocus"
     :placeholder="config.placeholder"
