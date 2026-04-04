@@ -21,7 +21,7 @@ const emit = defineEmits(['save', 'abort']);
 const { t: $t } = useI18n();
 
 const getImg = (name) => {
-  const img = import.meta.globEager('./../assets/img/*');
+  const img = import.meta.glob('../assets/img/*', { eager: true });
   let result;
   try {
     result = img[`./../assets/img/${name}.jpg`].default;

@@ -31,7 +31,7 @@ echarts.use([
 ]);
 let resizeFun;
 const store = useStore();
-const img = import.meta.globEager('./../assets/img/*');
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const times = ref([]);
 const testCaseList = ref([]);
 const deviceList = ref([]);

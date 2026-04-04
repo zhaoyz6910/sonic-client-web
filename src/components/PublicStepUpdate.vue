@@ -18,7 +18,7 @@ const props = defineProps({
   projectId: Number,
   publicStepId: Number,
 });
-const img = import.meta.globEager('./../assets/img/*');
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const publicStep = ref({
   id: null,
   projectId: props.projectId,

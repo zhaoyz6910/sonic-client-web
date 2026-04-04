@@ -32,7 +32,7 @@ const route = useRoute();
 const props = defineProps({
   suiteId: Number,
 });
-const img = import.meta.globEager('./../assets/img/*');
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const getImg = (name) => {
   let result;
   if (name === 'meizu') {

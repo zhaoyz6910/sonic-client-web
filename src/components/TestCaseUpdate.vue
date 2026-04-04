@@ -9,7 +9,7 @@ import axios from '../http/axios';
 
 const { t: $t } = useI18n();
 
-const img = import.meta.globEager('./../assets/img/*');
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const props = defineProps({
   projectId: Number,
   platform: Number,
@@ -36,10 +36,12 @@ const getImg = (name) => {
   if (name === 'LENOVO') {
     name = 'Lenovo';
   }
-  try {
-    result = img[`./../assets/img/${name}.jpg`].default;
-  } catch {
-    result = img['./../assets/img/unName.jpg'].default;
+  const imgModule = img[`../assets/img/${name}.jpg`];
+  if (imgModule) {
+    result = imgModule.default;
+  } else {
+    const unNameImg = img['../assets/img/unName.jpg'];
+    result = unNameImg ? unNameImg.default : '';
   }
   return result;
 };

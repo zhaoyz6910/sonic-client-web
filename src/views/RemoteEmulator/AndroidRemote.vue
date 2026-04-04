@@ -223,7 +223,7 @@ const stopPerfmon = () => {
     })
   );
 };
-const img = import.meta.globEager('../../assets/img/*');
+const img = import.meta.glob('../../assets/img/*', { eager: true });
 let websocket = null;
 let screenWebsocket = null;
 let __Scrcpy = null; // 实例

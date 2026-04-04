@@ -7,7 +7,7 @@ import StepList from '../components/StepList.vue';
 
 const { t: $t } = useI18n();
 
-const img = import.meta.globEager('./../assets/img/*');
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const route = useRoute();
 const router = useRouter();
 const testCase = ref({});

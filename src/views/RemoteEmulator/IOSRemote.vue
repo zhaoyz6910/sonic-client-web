@@ -156,7 +156,7 @@ const computedCenter = (x, y, width, height) => {
   const reY = parseInt(parseInt(y) + parseInt(height) / 2);
   return `${reX},${reY}`;
 };
-const img = import.meta.globEager('../../assets/img/*');
+const img = import.meta.glob('../../assets/img/*', { eager: true });
 let websocket = null;
 let terminalWebsocket = null;
 let screenWebsocket = null;

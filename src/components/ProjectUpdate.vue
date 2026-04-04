@@ -26,7 +26,7 @@ const project = ref({
 });
 const projectUpdateForm = ref(null);
 const dialogDel = ref(false);
-const img = import.meta.globEager('./../assets/img/*');
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const robotData = ref([]);
 const getAlertRobots = () => {
   axios

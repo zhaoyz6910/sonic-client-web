@@ -62,21 +62,20 @@ initApp().then(() => {
           }
         });
     }
-    if (store.state.token.length !== 0 && !store.state.userInfo.userName) {
+    if (store.state.token.length === 0 && to.path !== '/Login') {
+      next({
+        path: '/Login',
+        query: { redirect: to.fullPath },
+      });
+    } else if (store.state.token.length !== 0 && !store.state.userInfo.userName) {
       axios.get('/controller/users').then((resp) => {
         if (resp.code === 2000) {
           store.commit('setUserInfo', resp.data);
           ElMessage.success({
             message: `${$tc('dialog.welcome')}${store.state.userInfo.userName}`,
           });
-          next();
         }
-      });
-    }
-    if (store.state.token.length === 0 && to.path !== '/Login') {
-      next({
-        path: '/Login',
-        query: { redirect: to.fullPath },
+        next();
       });
     } else {
       next();

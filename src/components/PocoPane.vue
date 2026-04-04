@@ -20,7 +20,7 @@ import {
   VideoCamera,
 } from '@element-plus/icons';
 
-const img = import.meta.globEager('../assets/img/*');
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const { t: $t } = useI18n();
 const selectPocoType = ref('');
 const pocoPort = ref('');

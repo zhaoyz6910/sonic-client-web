@@ -29,7 +29,7 @@ const { t: $t } = useI18n();
 const props = defineProps({
   agentId: Number,
 });
-const img = import.meta.globEager('./../assets/img/*');
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const devices = ref([]);
 const line = ref([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
 const listByAgentId = () => {
