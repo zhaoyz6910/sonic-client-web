@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { ElMessage } from 'element-plus';
 import { useI18n } from 'vue-i18n';
@@ -9,6 +9,7 @@ import axios from '../http/axios';
 
 const { t: $t } = useI18n();
 const route = useRoute();
+const projectId = computed(() => Number(route.params.projectId));
 const id = ref(0);
 const pageData = ref({});
 const pageSize = ref(15);
@@ -39,7 +40,7 @@ const getScriptList = (pageNum, pSize) => {
   axios
     .get('/controller/scripts/list', {
       params: {
-        projectId: route.params.projectId,
+        projectId: projectId.value,
         name: name.value,
         page: pageCurrNum.value,
         pageSize: pageSize.value,
@@ -76,7 +77,7 @@ onMounted(() => {
     <script-update
       v-if="dialogVisible"
       :id="id"
-      :project-id="route.params.projectId"
+      :project-id="projectId"
       @flush="flush"
     />
   </el-dialog>

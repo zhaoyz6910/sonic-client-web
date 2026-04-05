@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { ElMessage } from 'element-plus';
 import { useI18n } from 'vue-i18n';
@@ -11,6 +11,7 @@ import ChildStepListView from '../components/ChildStepListView.vue';
 const { t: $t } = useI18n();
 
 const route = useRoute();
+const projectId = computed(() => Number(route.params.projectId));
 const dialogVisible = ref(false);
 const pageData = ref({});
 const pageSize = ref(15);
@@ -40,7 +41,7 @@ const getPublicStepList = (pageNum, pSize) => {
   axios
     .get('/controller/publicSteps/list', {
       params: {
-        projectId: route.params.projectId,
+        projectId: projectId.value,
         page: pageCurrNum.value,
         pageSize: pageSize.value,
       },
@@ -113,7 +114,7 @@ onMounted(() => {
     <public-step-update
       v-if="dialogVisible"
       :public-step-id="publicStepId"
-      :project-id="route.params.projectId"
+      :project-id="projectId"
       @flush="flush"
     />
   </el-dialog>
