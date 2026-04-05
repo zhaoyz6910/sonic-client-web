@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [vue()],
   server: {
     port: 3002,
+    host: '0.0.0.0',
   },
   build: {
     chunkSizeWarningLimit: 600, // 设置警告阈值为600KiB
