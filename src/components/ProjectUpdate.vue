@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, computed } from 'vue';
 import { ElMessage } from 'element-plus';
 import { useRoute, useRouter } from 'vue-router';
 import { useStore } from 'vuex';
@@ -13,6 +13,14 @@ const props = defineProps({
 const store = useStore();
 const route = useRoute();
 const router = useRouter();
+const enableTestSuiteRobot = computed({
+  get: () => project.value.testsuiteAlertRobotIds && project.value.testsuiteAlertRobotIds.length > 0,
+  set: (val) => {
+    if (!val) {
+      project.value.testsuiteAlertRobotIds = [];
+    }
+  },
+});
 const project = ref({
   id: null,
   projectName: '',
@@ -22,7 +30,7 @@ const project = ref({
   robotSecret: '',
   projectImg: '',
   globalRobot: true,
-  testsuiteAlertRobotIds: null,
+  testsuiteAlertRobotIds: [],
 });
 const projectUpdateForm = ref(null);
 const dialogDel = ref(false);
@@ -166,16 +174,14 @@ onMounted(() => {
       </div>
       <div style="display: flex; align-items: center">
         <el-switch
-          v-model="project.testsuiteAlertRobotIds"
+          v-model="enableTestSuiteRobot"
           class="mb-2"
-          :inactive-value="[]"
-          :active-value="null"
         />
         <span style="margin-left: 10px">{{
           $t('project.ui.testsuiteDefaultAlertRobotIds')
         }}</span>
       </div>
-      <template v-if="project.testsuiteAlertRobotIds != null">
+      <template v-if="project.testsuiteAlertRobotIds && project.testsuiteAlertRobotIds.length > 0">
         <el-select
           v-model="project.testsuiteAlertRobotIds"
           multiple
