@@ -35,14 +35,22 @@ $http.defaults.baseURL = baseURL;
 $http.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 $http.defaults.withCredentials = true;
 $http.defaults.paramsSerializer = (params) => {
-  // 特殊处理时间参数，避免冒号被编码
   const result = [];
   for (const key in params) {
     if (params.hasOwnProperty(key)) {
       let value = params[key];
+      // 跳过 undefined 或 null 值
+      if (value === undefined || value === null) {
+        continue;
+      }
       // 如果是时间格式，不编码冒号
       if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)) {
         result.push(`${key}=${value.replace(/ /g, '+')}`);
+      } else if (Array.isArray(value)) {
+        // 处理数组参数
+        value.forEach(v => {
+          result.push(`${key}=${encodeURIComponent(v)}`);
+        });
       } else {
         result.push(`${key}=${encodeURIComponent(value)}`);
       }
@@ -98,7 +106,7 @@ $http.interceptors.response.use(
     return response.data;
   },
   (err) => {
-    if (err.response.status === 503) {
+    if (err.response && err.response.status === 503) {
       ElMessage.info({
         message: $tc('dialog.ready'),
       });

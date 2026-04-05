@@ -28,13 +28,16 @@ const element = {
   modelPlace: 'Please choose model',
 };
 const suite = {
-  name: 'Name',
+  name: 'Suite Name',
   namePlace: 'Please input suite name',
   perf: 'Perf Collect',
   interval: 'Collect Interval',
   devicePlace:
     'Please select the devices. You can enter the model, remarks, name and serial number to filter',
-  selectedCase: 'Selected Cases',
+  selectedCase: 'cases',
+  fetch: {
+    error: 'Failed to fetch test suite list',
+  },
 };
 const testcase = {
   info: 'Case Info',
@@ -267,6 +270,12 @@ const agent = {
 const devices = {
   title: 'Sonic Cloud',
   list: 'Device List',
+  id: 'Device ID',
+  name: 'Device Name',
+  type: 'Device Type',
+  statusLabel: 'Device Status',
+  version: 'System Version',
+  manufacturer: 'Manufacturer',
   form: {
     model: 'Model',
     manufacturer: 'MFR',
@@ -307,6 +316,13 @@ const devices = {
     OFFLINE: 'OFFLINE',
     UNAUTHORIZED: 'UNAUTHORIZED',
     ERROR: 'ERROR',
+    online: 'ONLINE',
+    debugging: 'DEBUGGING',
+    testing: 'TESTING',
+    disconnected: 'DISCONNECTED',
+    offline: 'OFFLINE',
+    unauthorized: 'UNAUTHORIZED',
+    error: 'ERROR',
   },
   filter: {
     all: 'All',
@@ -336,6 +352,65 @@ const devices = {
     onlyAdNotice: 'the robot will be notified and ',
     shutdown: 'shutdown',
   },
+};
+// Batch Test
+const batchTest = {
+  tabLabel: 'Batch Test',
+  history: 'History',
+  deviceList: 'Device List',
+  selectAll: 'Select All',
+  deselectAll: 'Deselect All',
+  selectedCount: 'Selected {count}',
+  selectedTips: 'Selected {count} devices, please select test script to continue',
+  fetchDeviceError: 'Failed to fetch device list',
+  testSuiteSelect: 'Select Test Script',
+  testSuitePlaceholder: 'Please select test script',
+  accountPool: 'Account Pool',
+  accountPlaceholder: 'Please select test accounts',
+  executeButton: 'Execute Test',
+  executing: 'Executing',
+  stopButton: 'Stop Test',
+  progress: 'Test Progress',
+  summary: 'Execution Summary',
+  total: 'Total',
+  success: 'Success',
+  failed: 'Failed',
+  running: 'Running',
+  waiting: 'Waiting',
+  stopped: 'Stopped',
+  deviceStatus: 'Device Status',
+  retrying: 'Retrying',
+  retryCount: 'Retry Count',
+  viewReport: 'View Report',
+  deviceDetail: 'Device Detail',
+  executionLog: 'Execution Log',
+  historyTitle: 'Batch Test History',
+  filterStatus: 'Filter Status',
+  taskId: 'Task ID',
+  testSuite: 'Test Suite',
+  deviceCount: 'Device Count',
+  accountCount: 'Account Count',
+  status: 'Status',
+  createTime: 'Create Time',
+  endTime: 'End Time',
+  operations: 'Operations',
+  viewDetail: 'View Detail',
+  taskDetail: 'Task Detail',
+  loading: 'Loading',
+  deviceReportTitle: 'Device Execution Report',
+  loadingReport: 'Loading report...',
+  deviceInfo: 'Device Information',
+  execStatus: 'Execution Status',
+  execSteps: 'Execution Steps',
+  errorInfo: 'Error Information',
+  screenshots: 'Screenshots',
+  loading: 'Loading',
+  execSummary: 'Execution Summary',
+  fetchReportError: 'Failed to fetch report',
+  fetchHistoryError: 'Failed to fetch history',
+  fetchDetailError: 'Failed to fetch detail',
+  concurrentTip: 'Will execute concurrently with {count} accounts',
+  deviceRecords: 'Device Records',
 };
 // 布局相关
 const layout = {
@@ -408,6 +483,8 @@ const common = {
   copy: 'Copy',
   inuse: 'Used for',
   inidle: 'Idle for',
+  close: 'Close',
+  refresh: 'Refresh',
 };
 // 路由
 const routes = {
@@ -1677,6 +1754,7 @@ export default {
   message: {
     robot,
     agent,
+    batchTest,
     common,
     devices,
     layout,

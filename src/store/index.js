@@ -2,11 +2,15 @@ import { createStore } from 'vuex';
 import { localeSetting } from '@/config/locale';
 import { LOCALE_KEY } from '@/config/cache';
 import { setLocal, getLocal } from '@/utils/cache/localStorage';
+import batchTest from './modules/batchTest';
 
 const debug = process.env.NODE_ENV !== 'production';
 
 export default createStore({
   strict: debug,
+  modules: {
+    batchTest,
+  },
   state() {
     return {
       userInfo: {},

@@ -154,7 +154,7 @@ const getDeviceIds = (ids) => {
     axios
       .get('/controller/devices/findByIdIn', {
         params: {
-          ids: list,
+          'ids[]': list,
         },
       })
       .then((resp) => {

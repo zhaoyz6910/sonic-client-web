@@ -26,6 +26,8 @@ import useClipboard from 'vue-clipboard3';
 import ColorImg from '@/components/ColorImg.vue';
 import DeviceDes from '../components/DeviceDes.vue';
 import Pageable from '../components/Pageable.vue';
+// import BatchTestTab from '@/components/BatchTestTab.vue';
+// import BatchTestHistory from '@/components/BatchTestHistory.vue';
 import axios from '../http/axios';
 import HubSettings from '../components/HubSettings.vue';
 
@@ -937,6 +939,12 @@ onUnmounted(() => {
         </el-table-column>
       </el-table>
     </el-tab-pane>
+    <!-- <el-tab-pane name="batch" :label="$t('batchTest.tabLabel')">
+      <BatchTestTab />
+    </el-tab-pane> -->
+    <!-- <el-tab-pane name="history" :label="$t('batchTest.history')">
+      <BatchTestHistory />
+    </el-tab-pane> -->
   </el-tabs>
   <el-dialog
     v-model="dialogAgent"

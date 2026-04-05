@@ -331,11 +331,7 @@ const changeLocaleHandler = function (val) {
         </el-menu>
       </div>
     </el-header>
-    <el-backtop
-      :right="20"
-      :bottom="20"
-      target=".demo-tree-scrollbar .el-scrollbar__wrap"
-    ></el-backtop>
+    <el-backtop :right="20" :bottom="20"></el-backtop>
     <el-dialog
       v-model="dialogVisible"
       :title="$t('dialog.projectInfo')"

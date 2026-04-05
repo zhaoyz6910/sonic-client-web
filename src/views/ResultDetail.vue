@@ -40,7 +40,7 @@ const route = useRoute();
 const results = ref({});
 const testCaseList = ref([]);
 const deviceList = ref([]);
-const caseId = ref(0);
+const caseId = ref('');
 const deviceId = ref('');
 const lastDevice = ref({});
 const stepList = ref([]);
@@ -94,7 +94,7 @@ const changeCase = (e) => {
     type.value = 'log';
     deviceList.value = [];
     for (const i in testCaseList.value) {
-      if (testCaseList.value[i].case.id === e) {
+      if (testCaseList.value[i].case.id + '' === e) {
         getDeviceList(testCaseList.value[i].device);
         break;
       }
@@ -291,7 +291,7 @@ const setAndroidRef = (el, key) => {
 const switchDevice = async (tab, e) => {
   page = 1;
   lastDevice.value = deviceList.value[tab.index];
-  deviceId.value = lastDevice.value.id;
+  deviceId.value = `${lastDevice.value.id}`;
   done.value = false;
   stepList.value = [];
   type.value = 'log';
@@ -331,7 +331,7 @@ const getDeviceList = (ids) => {
     axios
       .get('/controller/devices/findByIdIn', {
         params: {
-          ids: list,
+          'ids[]': list,
         },
       })
       .then(async (resp) => {
@@ -413,7 +413,7 @@ const findCaseStatus = (id) => {
         };
         window.addEventListener('resize', resizeChart);
         if (testCaseList.value.length > 0) {
-          caseId.value = testCaseList.value[0].case.id;
+          caseId.value = `${testCaseList.value[0].case.id}`;
           if (testCaseList.value[0].device.length > 0) {
             getDeviceList(testCaseList.value[0].device);
           }
@@ -517,7 +517,7 @@ onUnmounted(() => {
       <el-collapse-item
         v-for="c in testCaseList"
         :key="c"
-        :name="c['case'].id"
+        :name="c['case'].id + ''"
         style="position: relative"
       >
         <template #title>
