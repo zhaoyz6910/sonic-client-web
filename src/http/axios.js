@@ -35,7 +35,7 @@ $http.defaults.baseURL = baseURL;
 $http.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 $http.defaults.withCredentials = true;
 $http.defaults.paramsSerializer = (params) =>
-  qs.stringify(params, { arrayFormat: 'brackets' });
+  qs.stringify(params, { arrayFormat: 'brackets', encode: false });
 
 $http.interceptors.request.use(
   (config) => {
