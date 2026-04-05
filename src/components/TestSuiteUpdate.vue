@@ -41,17 +41,20 @@ const getImg = (name) => {
   if (name === 'LENOVO') {
     name = 'Lenovo';
   }
-  try {
-    result = img[`./../assets/img/${name}.jpg`].default;
-  } catch {
-    result = img['./../assets/img/unName.jpg'].default;
+  const imgModule = img[`../assets/img/${name}.jpg`];
+  if (imgModule) {
+    result = imgModule.default;
+  } else {
+    const unNameImg = img['../assets/img/unName.jpg'];
+    result = unNameImg ? unNameImg.default : '';
   }
   return result;
 };
 const getPhoneImg = (name, url) => {
   let result;
   if (url === null || !url || (url && url.length === 0)) {
-    result = img['./../assets/img/default.png'].default;
+    const defaultImg = img['../assets/img/default.png'];
+    result = defaultImg ? defaultImg.default : '';
   } else {
     result = url;
   }

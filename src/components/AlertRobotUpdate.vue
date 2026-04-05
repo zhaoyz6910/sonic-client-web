@@ -20,13 +20,15 @@ watch(
 const emit = defineEmits(['save', 'abort']);
 const { t: $t } = useI18n();
 
+const img = import.meta.glob('../assets/img/*', { eager: true });
 const getImg = (name) => {
-  const img = import.meta.glob('../assets/img/*', { eager: true });
   let result;
-  try {
-    result = img[`./../assets/img/${name}.jpg`].default;
-  } catch {
-    result = img['./../assets/img/unName.jpg'].default;
+  const imgModule = img[`../assets/img/${name}.jpg`];
+  if (imgModule) {
+    result = imgModule.default;
+  } else {
+    const unNameImg = img['../assets/img/unName.jpg'];
+    result = unNameImg ? unNameImg.default : '';
   }
   return result;
 };

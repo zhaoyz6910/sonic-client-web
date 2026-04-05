@@ -89,11 +89,35 @@ const hubControl = (position, type) => {
 const getPhoneImg = (name, url) => {
   let result;
   if (url === null || !url || (url && url.length === 0)) {
-    result = img['./../assets/img/default.png'].default;
+    const defaultImg = img['../assets/img/default.png'];
+    result = defaultImg ? defaultImg.default : '';
   } else {
     result = url;
   }
   return result;
+};
+const getPowerImg = (level) => {
+  if (level <= 25) {
+    const powerLow = img['../assets/img/powerLow.png'];
+    return powerLow ? powerLow.default : '';
+  } else if (level <= 50) {
+    const powerMid = img['../assets/img/powerMid.png'];
+    return powerMid ? powerMid.default : '';
+  } else if (level <= 75) {
+    const powerHigh = img['../assets/img/powerHigh.png'];
+    return powerHigh ? powerHigh.default : '';
+  } else {
+    const powerFull = img['../assets/img/powerFull.png'];
+    return powerFull ? powerFull.default : '';
+  }
+};
+const getTemImg = () => {
+  const temImg = img['../assets/img/tem.png'];
+  return temImg ? temImg.default : '';
+};
+const getVoltageImg = () => {
+  const voltageImg = img['../assets/img/voltage.png'];
+  return voltageImg ? voltageImg.default : '';
 };
 onMounted(() => {
   listByAgentId();
@@ -160,15 +184,7 @@ onMounted(() => {
                             device.status === 'TESTING')
                         "
                         style="margin-right: 5px"
-                        :src="
-                          device['level'] <= 25
-                            ? img['./../assets/img/powerLow.png'].default
-                            : device['level'] <= 50
-                            ? img['./../assets/img/powerMid.png'].default
-                            : device['level'] <= 75
-                            ? img['./../assets/img/powerHigh.png'].default
-                            : img['./../assets/img/powerFull.png'].default
-                        "
+                        :src="getPowerImg(device['level'])"
                         :width="20"
                         :height="20"
                         :color="
@@ -217,7 +233,7 @@ onMounted(() => {
                             device.status === 'TESTING')
                         "
                         style="margin-left: -4px; margin-right: 3px"
-                        :src="img['./../assets/img/tem.png'].default"
+                        :src="getTemImg()"
                         :width="20"
                         :height="20"
                         :color="
@@ -263,7 +279,7 @@ onMounted(() => {
                             device.status === 'TESTING')
                         "
                         style="margin-right: 5px"
-                        :src="img['./../assets/img/voltage.png'].default"
+                        :src="getVoltageImg()"
                         :width="15"
                         :height="20"
                         :color="device['voltage'] === 0 ? '#606266' : '#67C23A'"

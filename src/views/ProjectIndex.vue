@@ -43,23 +43,27 @@ const defaultTime = ref([
 const getPhoneImg = (name, url) => {
   let result;
   if (url === null || !url || (url && url.length === 0)) {
-    result = img['./../assets/img/default.png'].default;
+    const defaultImg = img['../assets/img/default.png'];
+    result = defaultImg ? defaultImg.default : '';
   } else {
     result = url;
   }
   return result;
 };
 const getIndexImg = (index) => {
-  let result;
+  let result = '';
+  const firstImg = img['../assets/img/First.png'];
+  const secondImg = img['../assets/img/Second.png'];
+  const thirdImg = img['../assets/img/Third.png'];
   switch (index) {
     case 0:
-      result = img['./../assets/img/First.png'].default;
+      result = firstImg ? firstImg.default : '';
       break;
     case 1:
-      result = img['./../assets/img/Second.png'].default;
+      result = secondImg ? secondImg.default : '';
       break;
     case 2:
-      result = img['./../assets/img/Third.png'].default;
+      result = thirdImg ? thirdImg.default : '';
       break;
   }
   return result;

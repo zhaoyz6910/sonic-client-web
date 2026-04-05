@@ -115,10 +115,12 @@ const getPoco = (engine) => {
 };
 const getImg = (name) => {
   let result;
-  try {
-    result = img[`../assets/img/${name}.jpg`].default;
-  } catch {
-    result = img['../assets/img/unName.jpg'].default;
+  const imgModule = img[`../assets/img/${name}.jpg`];
+  if (imgModule) {
+    result = imgModule.default;
+  } else {
+    const unNameImg = img['../assets/img/unName.jpg'];
+    result = unNameImg ? unNameImg.default : '';
   }
   return result;
 };
