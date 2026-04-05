@@ -4,17 +4,45 @@ import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const props = defineProps({
-  dataToEdit: Object,
+  dataToEdit: [Object, null],
   isAdmin: Boolean,
   projectMap: Object,
 });
 
-const updateFormModel = ref(false);
+const updateFormModel = ref({
+  id: null,
+  scene: '',
+  robotType: 1,
+  projectId: '',
+  robotToken: '',
+  robotSecret: '',
+  sendType: 1,
+  webHook: '',
+  templateType: 0,
+  templateContent: '',
+  alertDuration: 1,
+  alertMaxCount: 1,
+});
 watch(
   () => props.dataToEdit,
   (val) => {
     if (val) updateFormModel.value = { ...val };
-    else updateFormModel.value = false;
+    else {
+      updateFormModel.value = {
+        id: null,
+        scene: '',
+        robotType: 1,
+        projectId: '',
+        robotToken: '',
+        robotSecret: '',
+        sendType: 1,
+        webHook: '',
+        templateType: 0,
+        templateContent: '',
+        alertDuration: 1,
+        alertMaxCount: 1,
+      };
+    }
   }
 );
 const emit = defineEmits(['save', 'abort']);

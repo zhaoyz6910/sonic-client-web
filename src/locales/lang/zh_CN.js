@@ -220,6 +220,8 @@ const robot = {
   validate: {
     nameNoNull: '配置名称称不能为空',
     robotTokenNoNull: 'Webhook不能为空',
+    sceneNoNull: '使用场景不能为空',
+    robotTypeNoNull: '机器人类型不能为空',
   },
 };
 const agent = {

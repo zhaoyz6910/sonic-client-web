@@ -20,7 +20,7 @@ const add = () => {
     id: null,
     scene: 'testsuite',
     robotType: 1,
-    projectId: route.params.projectId,
+    projectId: String(route.params.projectId),
   };
 };
 const getAlertRobots = (pageNum, pSize) => {
