@@ -121,7 +121,7 @@ export default {
 
 <template>
   <el-dialog
-    :model-value="updateFormModel"
+    :model-value="updateFormModel.id !== null || props.dataToEdit !== null"
     :append-to-body="true"
     :title="$t('robot.ui.addOrEdit')"
     width="600px"
