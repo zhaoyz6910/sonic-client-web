@@ -34,8 +34,22 @@ $http.defaults.baseURL = baseURL;
 // $http.defaults.timeout = 20000;
 $http.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 $http.defaults.withCredentials = true;
-$http.defaults.paramsSerializer = (params) =>
-  qs.stringify(params, { arrayFormat: 'brackets', encode: false });
+$http.defaults.paramsSerializer = (params) => {
+  // 特殊处理时间参数，避免冒号被编码
+  const result = [];
+  for (const key in params) {
+    if (params.hasOwnProperty(key)) {
+      let value = params[key];
+      // 如果是时间格式，不编码冒号
+      if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)) {
+        result.push(`${key}=${value.replace(/ /g, '+')}`);
+      } else {
+        result.push(`${key}=${encodeURIComponent(value)}`);
+      }
+    }
+  }
+  return result.join('&');
+};
 
 $http.interceptors.request.use(
   (config) => {
